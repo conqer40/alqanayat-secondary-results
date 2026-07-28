@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>نتيجة الثانوية العامة 2026 - القنايات اليوم</title>
+  <meta name="description" content="بوابة الاستعلام السريع عن نتيجة الثانوية العامة 2026، برعاية جريدة القنايات اليوم الإلكترونية.">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="index.css">
+  
+  <!-- CDNs for External Libraries -->
+  <!-- Chart.js for beautiful interactive analytics charts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- SheetJS for parsing Excel sheets client-side -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <!-- Lucide Icons for premium visual icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- html2canvas for client-side congratulatory card download -->
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+</head>
+<body>
+
+  <!-- Device Selection Portal Overlay -->
+  <div id="devicePortalOverlay" class="device-portal-overlay">
+    <div class="portal-card glass">
+      <h2>بوابة اختيار وضع العرض</h2>
+      <p>يرجى اختيار وضع محاكاة الجهاز المناسب لتصفح منصة النتائج:</p>
+      <div class="device-options">
+        <button class="device-option-btn" data-device="desktop">
+          <i data-lucide="monitor" class="device-icon"></i>
+          <h3>نسخة الكمبيوتر</h3>
+          <span>عرض شاشة كاملة (100%)</span>
+        </button>
+        <button class="device-option-btn" data-device="laptop">
+          <i data-lucide="laptop" class="device-icon"></i>
+          <h3>نسخة اللاب توب</h3>
+          <span>عرض بعرض متوسط (1200px)</span>
+        </button>
+        <button class="device-option-btn" data-device="mobile">
+          <i data-lucide="smartphone" class="device-icon"></i>
+          <h3>نسخة الهاتف</h3>
+          <span>عرض داخل إطار هاتف ذكي (390px)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Facebook Page Follow Badge -->
+  <div id="facebookFollowBadge" class="facebook-follow-badge glass">
+    <button id="closeFbBadge" class="close-fb-badge">&times;</button>
+    <div class="fb-badge-content">
+      <i data-lucide="facebook" class="fb-icon"></i>
+      <div>
+        <h4>صفحة القنايات اليوم الرسمية</h4>
+        <p>تابع آخر الأخبار المحلية ونتائج الطلاب عبر القنايات اليوم</p>
+      </div>
+    </div>
+    <a href="https://www.facebook.com/Qanayat.Today" target="_blank" class="btn-fb">
+      <i data-lucide="thumbs-up"></i> متابعة القنايات اليوم
+    </a>
+  </div>
+
+  <!-- App Viewport Wrapper -->
+  <div id="appViewportWrapper">
+
+  <!-- Header / Navigation Bar -->
+  <header class="main-header">
+    <div class="container nav-container">
+      <div class="logo-section">
+        <div class="logo-icon">
+          <img src="assets/qanayat-logo.png" alt="لوجو القنايات اليوم">
+        </div>
+        <div class="logo-text">
+          <h1>بوابة نتائج الثانوية العامة</h1>
+          <span>القنايات اليوم</span>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <!-- Light / Dark theme toggle -->
+        <button id="themeToggleBtn" class="theme-toggle" aria-label="تبديل الوضع الليلي والنهاري">
+          <i data-lucide="moon" class="moon-icon"></i>
+          <i data-lucide="sun" class="sun-icon"></i>
+        </button>
+        <!-- Administrative Panel trigger -->
+        <button id="adminBtn" class="admin-btn">
+          <i data-lucide="settings"></i>
+          <span>لوحة التحكم</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    
+    <!-- Hero / Patronage Section -->
+    <section class="hero-section">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <span class="hero-tag">العام الدراسي الحالي 2025/2026</span>
+          <h2 class="hero-title">
+            بوابة نتائج الثانوية العامة <br>
+            <span>برعاية جريدة القنايات اليوم الإلكترونية</span>
+          </h2>
+          <p class="hero-desc">
+            أهلاً بكم في المنصة الإلكترونية للاستعلام عن نتيجة الثانوية العامة 2026. تقدم جريدة القنايات اليوم هذه الخدمة لتسهيل وصول الطلاب وأولياء الأمور للنتائج بكل يسر وسرعة.
+          </p>
+          
+          <!-- MP Sponsor Card details -->
+          <div class="sponsor-card glass">
+            <div>
+              <span class="sponsor-badge"><i data-lucide="newspaper"></i> جريدة إلكترونية وصفحة أخبار</span>
+              <h3 class="sponsor-name">القنايات اليوم</h3>
+              <p class="sponsor-title">أخبار محلية • سياسة • اقتصاد • تكنولوجيا • رياضة • مقالات</p>
+              <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 8px;">
+                "عين القنايات على الحدث، وتهنئة خالصة لكل الطلاب الناجحين والمتفوقين."
+              </p>
+            </div>
+          </div>
+        </div>
+        
+        <!-- News Brand Cover Frame -->
+        <div class="hero-image-wrapper">
+          <div class="hero-image-glow"></div>
+          <div class="hero-image-border">
+            <img class="hero-image" src="assets/qanayat-cover.png" alt="غلاف القنايات اليوم">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="search-container">
+      <div class="search-box glass">
+        <!-- Tabs to switch search method -->
+        <div class="search-tabs">
+          <button id="tabSeat" class="tab-btn active">
+            <i data-lucide="binary"></i>
+            <span>رقم الجلوس</span>
+          </button>
+          <button id="tabName" class="tab-btn">
+            <i data-lucide="user"></i>
+            <span>اسم الطالب</span>
+          </button>
+        </div>
+        
+        <!-- Search Action Form -->
+        <form id="searchForm" class="search-form">
+          <div class="input-wrapper">
+            <i data-lucide="search" class="input-icon"></i>
+            <input type="number" id="searchInput" class="search-input" placeholder="أدخل رقم الجلوس المكون من 5 أرقام (مثال: 10002)..." required>
+          </div>
+          <button type="submit" class="search-submit">
+            <i data-lucide="search"></i>
+            <span>استعلام</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Results Report Section (Hidden initially) -->
+    <section id="resultsSection" class="results-section">
+      <div class="result-card glass">
+        
+        <!-- Certificate Header -->
+        <div class="result-header">
+          <div class="result-logo">
+            <i data-lucide="file-text" style="color: var(--accent-color); font-size: 2rem;"></i>
+            <div>
+              <h3 style="font-weight: 800; color: var(--primary-color);">بيان درجات طالب</h3>
+              <p style="font-size: 0.8rem; color: var(--text-muted);">نتيجة الثانوية العامة 2026 - الدور الأول</p>
+            </div>
+          </div>
+          <div id="resStatusBadge" class="result-badge-status">
+            <!-- Rendered dynamically by JS -->
+          </div>
+        </div>
+
+        <!-- Student Meta Data Grid -->
+        <div class="student-info-grid">
+          <div class="info-item">
+            <div class="info-label">اسم الطالب</div>
+            <div id="resStudentName" class="info-value">-</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">رقم الجلوس</div>
+            <div id="resSeatNo" class="info-value">-</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">المدرسة</div>
+            <div id="resSchool" class="info-value">-</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">الإدارة التعليمية</div>
+            <div id="resAdmin" class="info-value">-</div>
+          </div>
+          <div class="info-item rank-item">
+            <div class="info-label"><i data-lucide="award" style="width:14px;height:14px;vertical-align:middle;margin-left:4px;"></i>الترتيب على المدرسة</div>
+            <div id="resSchoolRank" class="info-value">-</div>
+          </div>
+          <div class="info-item rank-item">
+            <div class="info-label"><i data-lucide="award" style="width:14px;height:14px;vertical-align:middle;margin-left:4px;"></i>الترتيب على الإدارة</div>
+            <div id="resAdminRank" class="info-value">-</div>
+          </div>
+          <div class="info-item rank-item">
+            <div class="info-label"><i data-lucide="award" style="width:14px;height:14px;vertical-align:middle;margin-left:4px;"></i>الترتيب على المحافظة</div>
+            <div id="resGovRank" class="info-value">-</div>
+          </div>
+        </div>
+
+        <!-- Grades Table -->
+        <div class="grades-container">
+          <div class="table-responsive">
+            <table class="grades-table">
+              <thead>
+                <tr>
+                  <th>المادة الدراسية</th>
+                  <th>الدرجة الحاصل عليها</th>
+                  <th>الدرجة العظمى</th>
+                  <th>درجة النجاح</th>
+                  <th>الحالة</th>
+                </tr>
+              </thead>
+              <tbody id="gradesTableBody">
+                <!-- Rows populated dynamically by JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Total Percent & Actions -->
+        <div class="score-summary-row">
+          <!-- Circular Gauge Progress indicator -->
+          <div class="percentage-gauge-box">
+            <div class="circle-progress-container">
+              <svg width="120" height="120">
+                <circle class="circle-bg" cx="60" cy="60" r="45"></circle>
+                <circle id="circleProgressFill" class="circle-fill" cx="60" cy="60" r="45"></circle>
+              </svg>
+              <div id="resPercentageText" class="circle-text">0%</div>
+            </div>
+            <div class="summary-labels">
+              <p>المجموع الكلي الحاصل عليه الطالب</p>
+              <h3><span id="resTotalEarned">0</span> / <span id="resTotalMax">320</span></h3>
+              <p style="font-size: 0.8rem;">* المواد التي لا تضاف للمجموع لا تحتسب ضمن النسبة المئوية.</p>
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="result-actions">
+            <button id="printResultBtn" class="btn btn-primary">
+              <i data-lucide="printer"></i>
+              <span>طباعة الشهادة</span>
+            </button>
+            <button id="shareResultBtn" class="btn btn-outline">
+              <i data-lucide="share-2"></i>
+              <span>مشاركة النتيجة</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Official Signatures -->
+        <div class="cert-footer">
+          <div class="sponsor-signature">
+            <p style="font-size: 0.85rem; color: var(--text-muted);">برعاية</p>
+            <div class="signature-stamp">جريدة القنايات اليوم</div>
+          </div>
+          <div style="text-align: left; font-size: 0.85rem; color: var(--text-muted);">
+            <p>تاريخ الاعتماد: يونيو 2026</p>
+            <p style="font-size: 0.75rem;">* يعتبر هذا المستند استرشادياً فقط ولا يعتد به كشهادة رسمية.</p>
+          </div>
+        </div>
+
+        <!-- Congratulatory Card (rendered if student passes) -->
+        <div id="congratulationsCardContainer" style="display: none; margin-top: 30px;">
+          <div id="congratulationsCard" class="congrats-card">
+            <div class="congrats-border">
+              <div class="congrats-header">
+                <div class="congrats-avatar-wrapper">
+                  <img src="assets/qanayat-logo.png" alt="لوجو القنايات اليوم" class="congrats-avatar">
+                </div>
+                <span class="congrats-badge">تهنئة بالنجاح والتفوق</span>
+                <h2>تهنئة بالنجاح والتفوق</h2>
+                <p>من جريدة القنايات اليوم</p>
+              </div>
+              <div class="congrats-body">
+                <p class="congrats-text-intro">يسرنا تهنئة الابن/الابنة العزيزة:</p>
+                <h1 id="congratsStudentName" class="congrats-student-name">اسم الطالب</h1>
+                <p class="congrats-text-middle">بمناسبة النجاح الباهر في الثانوية العامة بمجموع درجات:</p>
+                <div class="congrats-score-box">
+                  <h3 id="congratsScore">0 / 320</h3>
+                  <span id="congratsPercent">0%</span>
+                </div>
+                <p class="congrats-wish">متمنين له دوام التقدم والازدهار والوصول لأعلى المراتب العلمية.</p>
+              </div>
+              <div class="congrats-footer">
+                <div class="congrats-signature">القنايات اليوم</div>
+                <div class="congrats-badge-sub">جريدة إلكترونية وصفحة أخبار</div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="congrats-actions" style="margin-top: 20px; display: flex; justify-content: center; gap: 12px;">
+            <button id="downloadCongratsBtn" class="btn btn-primary" style="background: linear-gradient(135deg, #10b981, #059669); border-color: #059669;">
+              <i data-lucide="download"></i> تحميل كارت التهنئة (صورة)
+            </button>
+            <button id="shareCongratsBtn" class="btn btn-outline">
+              <i data-lucide="share-2"></i> مشاركة الكارت
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Interactive Statistics Dashboard -->
+    <section class="stats-section">
+      <div class="section-header">
+        <h3 class="section-title">إحصائيات وتحليلات عامة</h3>
+        <p class="section-subtitle">مؤشرات النجاح والتفوق للطلاب المسجلين بالمنصة</p>
+      </div>
+
+      <!-- Filters for Statistics scope -->
+      <div class="honor-filters glass" style="margin-bottom: 24px; padding: 16px; border-radius: var(--border-radius-md); display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: center;">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <label for="statsScope" style="font-weight: 700; font-size: 0.95rem; color: var(--text-main);">عرض الإحصائيات على مستوى:</label>
+          <select id="statsScope" class="filter-select">
+            <option value="all">المحافظة بالكامل</option>
+            <option value="admin">الإدارة التعليمية</option>
+            <option value="school">المدرسة</option>
+          </select>
+        </div>
+        
+        <!-- Administration selector -->
+        <div id="statsAdminContainer" style="display: none; align-items: center; gap: 8px;">
+          <label for="statsAdmin" style="font-weight: 700; font-size: 0.95rem; color: var(--text-main);">اختر الإدارة:</label>
+          <select id="statsAdmin" class="filter-select">
+            <!-- Populated dynamically -->
+          </select>
+        </div>
+
+        <!-- School selector -->
+        <div id="statsSchoolContainer" style="display: none; align-items: center; gap: 8px;">
+          <label for="statsSchool" style="font-weight: 700; font-size: 0.95rem; color: var(--text-main);">اختر المدرسة:</label>
+          <select id="statsSchool" class="filter-select">
+            <!-- Populated dynamically -->
+          </select>
+        </div>
+      </div>
+      
+      <!-- Quick Info Numbers -->
+      <div class="stats-grid">
+        <div class="stat-card glass">
+          <div id="statTotalStudents" class="stat-number">0</div>
+          <div class="stat-label">إجمالي الطلاب المسجلين</div>
+        </div>
+        <div class="stat-card glass">
+          <div id="statPassCount" class="stat-number">0</div>
+          <div class="stat-label">عدد الناجحين</div>
+        </div>
+        <div class="stat-card glass">
+          <div id="statSuccessRate" class="stat-number">0%</div>
+          <div class="stat-label">نسبة النجاح العامة</div>
+        </div>
+      </div>
+
+      <!-- Graphical Charts -->
+      <div class="charts-container">
+        <div class="chart-card glass">
+          <h4>نسبة النجاح مقارنة بنسب الرسوب</h4>
+          <div class="chart-wrapper">
+            <canvas id="successRateChart"></canvas>
+          </div>
+        </div>
+        <div class="chart-card glass">
+          <h4>توزيع شرائح مجموع درجات الطلاب (%)</h4>
+          <div class="chart-wrapper">
+            <canvas id="gradeDistChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Admin Modal / Backend upload interface -->
+  <div id="adminModal" class="admin-modal">
+    <div class="modal-content glass">
+      <button id="closeModal" class="close-modal">&times;</button>
+      <h3 class="modal-title">بوابة الإدارة والتحكم</h3>
+
+      <!-- 1. Passcode validation view -->
+      <div id="passcodeFormContainer">
+        <p style="text-align: center; margin-bottom: 20px; color: var(--text-muted);">
+          يرجى إدخال رمز المرور السري للمسؤول لفتح لوحة رفع وتحديث النتائج.
+        </p>
+        <form id="passcodeForm" class="passcode-form">
+          <input type="password" id="adminPasscode" class="passcode-input" placeholder="رمز المرور (الافتراضي: 123456)" required autocomplete="off">
+          <button type="submit" class="btn btn-primary" style="width: 100%;">دخول المسؤول</button>
+        </form>
+      </div>
+
+      <!-- 2. Actual Panel Content (hidden by default) -->
+      <div id="adminPanelContent" class="admin-panel-content">
+        <p style="margin-bottom: 20px; font-size: 0.95rem; line-height: 1.5;">
+          مرحباً بك! يمكنك سحب وإفلات ملف درجات الإكسل (`.xlsx` أو `.xls` أو `.csv`) في المنطقة أدناه لتحديث قاعدة بيانات النتيجة فوراً للطلاب.
+        </p>
+        
+        <!-- Live Database Stats -->
+        <div class="db-stats">
+          <div class="db-stat-item">
+            <div class="db-stat-label">إجمالي السجلات الحالية</div>
+            <div id="dbTotalStudents" class="db-stat-val">0</div>
+          </div>
+          <div class="db-stat-item">
+            <div class="db-stat-label">منطقة التغطية</div>
+            <div class="db-stat-val">الشرقية</div>
+          </div>
+        </div>
+
+        <!-- Name search configuration toggle -->
+        <div class="db-stats" style="margin-top: 16px; margin-bottom: 16px; display: flex; flex-direction: column; gap: 12px; padding: 16px; border-radius: var(--border-radius-sm); border: 1px solid var(--border-color); background: rgba(255, 255, 255, 0.02);">
+          <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <span style="font-weight: 700; font-size: 0.95rem; color: var(--text-main);">تفعيل البحث بالاسم للطلاب:</span>
+            <label class="switch-toggle" style="position: relative; display: inline-block; width: 50px; height: 26px; margin-bottom: 0;">
+              <input type="checkbox" id="toggleNameSearch" style="opacity: 0; width: 0; height: 0;" checked>
+              <span class="slider-toggle"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Drag & Drop Zone -->
+        <div id="uploadZone" class="upload-zone">
+          <i data-lucide="file-up" class="upload-icon"></i>
+          <p class="upload-text">اسحب ملف إكسل أو اضغط هنا للاختيار</p>
+          <p class="upload-sub">يدعم xlsx, xls, csv</p>
+          <input type="file" id="excelFileInput" style="display: none;" accept=".xlsx, .xls, .csv">
+        </div>
+
+        <!-- Additional actions -->
+        <div style="display: flex; gap: 12px; margin-top: 16px;">
+          <button id="downloadTemplateBtn" class="btn btn-outline" style="flex: 1; font-size: 0.85rem;">
+            <i data-lucide="download"></i> تحميل نموذج إكسل
+          </button>
+          <button id="restoreDefaultBtn" class="btn btn-outline" style="flex: 1; font-size: 0.85rem; color: var(--danger-color); border-color: rgba(239, 68, 68, 0.3);">
+            <i data-lucide="rotate-ccw"></i> استعادة الافتراضي
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="main-footer">
+    <div class="container footer-content">
+      <p class="footer-text">
+        جميع الحقوق محفوظة © 2026. برعاية <span class="footer-highlight">جريدة القنايات اليوم الإلكترونية</span>.
+      </p>
+      <p style="font-size: 0.8rem; color: var(--text-muted);">
+        تم التطوير والبرمجة بكل حب لخدمة أهالي وطلاب محافظة الشرقية.
+      </p>
+    </div>
+  </footer>
+
+  </div> <!-- End #appViewportWrapper -->
+
+  <!-- Application Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
